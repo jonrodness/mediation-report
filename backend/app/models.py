@@ -2,6 +2,11 @@ import uuid
 
 from pydantic import EmailStr
 from sqlmodel import Field, Relationship, SQLModel
+from llama_index.llms.openai import OpenAI
+
+from pydantic import BaseModel, Field
+from typing import List
+from IPython.display import display, Markdown, Image
 
 
 # Shared properties
@@ -111,3 +116,33 @@ class TokenPayload(SQLModel):
 class NewPassword(SQLModel):
     token: str
     new_password: str = Field(min_length=8, max_length=40)
+
+# Report output model
+class TextBlock(BaseModel):
+    """Text block."""
+
+    text: str = Field(..., description="The text for this block.")
+
+
+class ImageBlock(BaseModel):
+    """Image block. (images with 'img' in the filename preferred)"""
+
+    file_path: str = Field(..., description="File path to the image.")
+
+
+class ReportOutput(BaseModel):
+    """Data model for a report.
+    Can contain a mix of text and image blocks. MUST contain at least one image block.
+    """
+
+    blocks: List[TextBlock | ImageBlock] = Field(
+        ..., description="A list of interleaving text and image blocks."
+    )
+
+    def render(self) -> None:
+        """Render as HTML on the page."""
+        for b in self.blocks:
+            if isinstance(b, TextBlock):
+                display(Markdown(b.text))
+            else:
+                display(Image(filename=b.file_path))

@@ -6,6 +6,10 @@ from starlette.middleware.cors import CORSMiddleware
 from app.api.main import api_router
 from app.core.config import settings
 
+from llama_index.core import Settings
+from llama_index.llms.openai import OpenAI
+from llama_index.embeddings.openai import OpenAIEmbedding
+
 
 def custom_generate_unique_id(route: APIRoute) -> str:
     return f"{route.tags[0]}-{route.name}"
@@ -31,3 +35,10 @@ if settings.all_cors_origins:
     )
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
+
+# Set the embed_model and llm for llama_index
+embed_model = OpenAIEmbedding(model="text-embedding-3-large")
+llm = OpenAI(model="gpt-5-mini")
+
+Settings.embed_model = embed_model
+Settings.llm = llm
