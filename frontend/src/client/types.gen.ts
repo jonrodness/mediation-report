@@ -51,6 +51,10 @@ export type PrivateUserCreate = {
   is_verified?: boolean
 }
 
+export type ReportResponse = {
+  markdown: string
+}
+
 export type Token = {
   access_token: string
   token_type?: string
@@ -170,6 +174,8 @@ export type PrivateCreateUserData = {
 }
 
 export type PrivateCreateUserResponse = UserPublic
+
+export type ReportGetReportResponse = ReportResponse
 
 export type UsersReadUsersData = {
   limit?: number

@@ -24,6 +24,7 @@ dependencies = [
     # Use pure-Python HTTP implementation unless extras explicitly desired
     "llama-index<1.0.0,>=0.10.0",
     "llama-cloud-services<1.0.0,>=0.1.0",
+    "ipython<9.0.0,>=8.0.0",
 ]
 
 [tool.uv]

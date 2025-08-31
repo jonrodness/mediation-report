@@ -25,6 +25,7 @@ import type {
   LoginRecoverPasswordHtmlContentResponse,
   PrivateCreateUserData,
   PrivateCreateUserResponse,
+  ReportGetReportResponse,
   UsersReadUsersData,
   UsersReadUsersResponse,
   UsersCreateUserData,
@@ -294,6 +295,20 @@ export class PrivateService {
       errors: {
         422: "Validation Error",
       },
+    })
+  }
+}
+
+export class ReportService {
+  /**
+   * Get Report
+   * @returns ReportResponse Successful Response
+   * @throws ApiError
+   */
+  public static getReport(): CancelablePromise<ReportGetReportResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/v1/report/",
     })
   }
 }

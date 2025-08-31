@@ -1,3 +1,4 @@
+import os
 import sentry_sdk
 from fastapi import FastAPI
 from fastapi.routing import APIRoute
@@ -10,6 +11,8 @@ from llama_index.core import Settings
 from llama_index.llms.openai import OpenAI
 from llama_index.embeddings.openai import OpenAIEmbedding
 
+os.environ["OPENAI_API_KEY"] = settings.OPENAI_API_KEY
+os.environ["LLAMA_CLOUD_API_KEY"] = settings.LLAMA_CLOUD_API_KEY
 
 def custom_generate_unique_id(route: APIRoute) -> str:
     return f"{route.tags[0]}-{route.name}"
@@ -38,7 +41,7 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 
 # Set the embed_model and llm for llama_index
 embed_model = OpenAIEmbedding(model="text-embedding-3-large")
-llm = OpenAI(model="gpt-5-mini")
+llm = OpenAI(model="gpt-4.1-nano")
 
 Settings.embed_model = embed_model
 Settings.llm = llm

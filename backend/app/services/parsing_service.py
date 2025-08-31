@@ -1,6 +1,7 @@
 from pathlib import Path
 from llama_cloud_services import LlamaParse
 import os
+from llama_index.core.schema import Node
 
 class ParsingService:
     def __init__(self):
@@ -12,10 +13,10 @@ class ParsingService:
             output_tables_as_HTML=True,
         )
     
-    async def setup_synthetic_data(self) -> list[dict]:
+    async def setup_synthetic_data(self) -> tuple[list[Node], dict]:
         parsed_pdfs = await self._parse_pdfs_from_dir_async()
         (all_text_nodes, nodes_per_paper) = await self._write_results_to_dir(parsed_pdfs)
-        return parsed_pdfs
+        return (all_text_nodes, nodes_per_paper)
 
     async def _write_results_to_dir(self, results: list[dict]) -> tuple[list[Node], dict]:
         all_text_nodes = []

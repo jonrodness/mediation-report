@@ -2,9 +2,8 @@ import uuid
 
 from pydantic import EmailStr
 from sqlmodel import Field, Relationship, SQLModel
-from llama_index.llms.openai import OpenAI
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field as PydanticField
 from typing import List
 from IPython.display import display, Markdown, Image
 
@@ -121,13 +120,13 @@ class NewPassword(SQLModel):
 class TextBlock(BaseModel):
     """Text block."""
 
-    text: str = Field(..., description="The text for this block.")
+    text: str = PydanticField(..., description="The text for this block.")
 
 
 class ImageBlock(BaseModel):
     """Image block. (images with 'img' in the filename preferred)"""
 
-    file_path: str = Field(..., description="File path to the image.")
+    file_path: str = PydanticField(..., description="File path to the image.")
 
 
 class ReportOutput(BaseModel):
@@ -135,14 +134,14 @@ class ReportOutput(BaseModel):
     Can contain a mix of text and image blocks. MUST contain at least one image block.
     """
 
-    blocks: List[TextBlock | ImageBlock] = Field(
+    blocks: List[TextBlock | ImageBlock] = PydanticField(
         ..., description="A list of interleaving text and image blocks."
     )
 
     def render(self) -> None:
         """Render as HTML on the page."""
-        for b in self.blocks:
-            if isinstance(b, TextBlock):
-                display(Markdown(b.text))
+        for block in self.blocks:
+            if isinstance(block, TextBlock):
+                display(Markdown(block.text))
             else:
-                display(Image(filename=b.file_path))
+                display(Image(filename=block.file_path))

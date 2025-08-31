@@ -1,9 +1,10 @@
 from app.agents.report_generation_agent import ReportGenerationAgent
+from app.models import ReportOutput
 from app.services.parsing_service import ParsingService
 from app.services.vector_index_service import VectorIndexService
-from app.tools.vector_store_tools import chunk_retriever_tool, doc_retriever_tool
-from openai import OpenAI
+from app.tools.vector_store_tools import create_chunk_retriever_tool, create_doc_retriever_tool
 from llama_index.core.workflow import Context
+from llama_index.llms.openai import OpenAI
 
 report_gen_system_prompt = """\
 You are a report generation assistant tasked with producing a well-formatted context given parsed context.
@@ -23,13 +24,13 @@ You MUST output your response as a tool call in order to adhere to the required 
 
 # System prompts on LLMs are only supported in synthesizers
 # Otherwise, use .chat() with a list of messages that include the system prompt
-report_gen_llm = OpenAI(model="gpt-5-mini", system_prompt=report_gen_system_prompt)
+report_gen_llm = OpenAI(model="gpt-4.1-nano", system_prompt=report_gen_system_prompt)
 
 class ReportService:
     def __init__(self):
         pass
 
-    async def generate_report(self) -> str:
+    async def generate_report(self) -> ReportOutput:
         # Parse the data
         parsing_service = ParsingService()
         (all_text_nodes, nodes_per_paper) = await parsing_service.setup_synthetic_data()
@@ -38,8 +39,8 @@ class ReportService:
         (vector_index, paper_summary_indexes) = vector_index_service.create_vector_index(all_text_nodes, nodes_per_paper)
 
         agent = ReportGenerationAgent(
-            chunk_retriever_tool,
-            doc_retriever_tool,
+            create_chunk_retriever_tool(vector_index),
+            create_doc_retriever_tool(vector_index, paper_summary_indexes),
             paper_summary_indexes,
             vector_index,
             llm=report_gen_llm,
@@ -51,7 +52,7 @@ class ReportService:
         ctx = Context(agent)
 
         ret = await agent.run(
-            input="Help me generate a report analyzing the MetaGPT experimental techniques",
+            input="Help me generate a report analyzing the medical condition of Jane Doe before and after September 29, 2020",
             ctx=ctx,
         )
 

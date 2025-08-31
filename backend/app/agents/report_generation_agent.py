@@ -1,7 +1,8 @@
 from typing import Any, List
 from operator import itemgetter
 
-from app.models import OpenAI, ReportOutput
+from app.models import ReportOutput
+from app.tools.vector_store_tools import create_chunk_retriever_tool, create_doc_retriever_tool
 from llama_index.core import SummaryIndex, VectorStoreIndex
 from llama_index.core.llms.function_calling import FunctionCallingLLM
 from llama_index.core.llms.structured_llm import StructuredLLM
@@ -50,12 +51,13 @@ class ReportGenerationAgent(Workflow):
         **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
+        # Create tools bound to the specific indexes
         self.chunk_retriever_tool = chunk_retriever_tool
         self.doc_retriever_tool = doc_retriever_tool
         self.paper_summary_indexes = paper_summary_indexes
         self.vector_index = vector_index
 
-        self.llm = llm or OpenAI()
+        self.llm = llm
         assert self.llm.metadata.is_function_calling_model
         self.summarizer = CompactAndRefine(llm=self.llm)
 
@@ -137,9 +139,9 @@ class ReportGenerationAgent(Workflow):
         """
         query = ev.tool_call.tool_kwargs["query"]
         if isinstance(ev, ChunkRetrievalEvent):
-            retrieved_chunks = self.chunk_retriever_tool(query, self.vector_index).raw_output
+            retrieved_chunks = self.chunk_retriever_tool(query).raw_output
         else:
-            retrieved_chunks = self.doc_retriever_tool(query, self.vector_index, self.paper_summary_indexes).raw_output
+            retrieved_chunks = self.doc_retriever_tool(query).raw_output
 
         async with ctx.store.edit_state() as state:
             stored_chunks = state.get("stored_chunks", default=[])

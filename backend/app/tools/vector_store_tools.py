@@ -46,13 +46,14 @@ def _get_document_nodes(
     for paper_path in top_paper_paths:
         # NOTE: input to retriever can be blank
         all_nodes.extend(
-            paper_summary_indexes[Path(paper_path).name].as_retriever().retrieve("")
+            paper_summary_indexes[paper_path].as_retriever().retrieve("")
+            # paper_summary_indexes[Path(paper_path).name].as_retriever().retrieve("")
         )
 
     return all_nodes
 
 
-def doc_retriever_fn(query: str, index: VectorStoreIndex, paper_summary_indexes: dict[str, SummaryIndex]) -> float:
+def doc_retriever_fn(query: str, index: VectorStoreIndex, paper_summary_indexes: dict[str, SummaryIndex]) -> List[NodeWithScore]:
     """Document retriever that retrieves entire documents from the corpus.
 
     ONLY use for research questions that may require searching over entire research reports.
@@ -64,5 +65,17 @@ def doc_retriever_fn(query: str, index: VectorStoreIndex, paper_summary_indexes:
     return _get_document_nodes(nodes, paper_summary_indexes)
 
 
-chunk_retriever_tool = FunctionTool.from_defaults(fn=chunk_retriever_fn)
-doc_retriever_tool = FunctionTool.from_defaults(fn=doc_retriever_fn)
+def create_chunk_retriever_tool(index: VectorStoreIndex) -> FunctionTool:
+    """Create a chunk retriever tool bound to a specific index."""
+    def bound_chunk_retriever_fn(query: str) -> List[NodeWithScore]:
+        return chunk_retriever_fn(query, index)
+    
+    return FunctionTool.from_defaults(fn=bound_chunk_retriever_fn)
+
+
+def create_doc_retriever_tool(index: VectorStoreIndex, paper_summary_indexes: dict[str, SummaryIndex]) -> FunctionTool:
+    """Create a document retriever tool bound to specific index and paper summary indexes."""
+    def bound_doc_retriever_fn(query: str) -> List[NodeWithScore]:
+        return doc_retriever_fn(query, index, paper_summary_indexes)
+    
+    return FunctionTool.from_defaults(fn=bound_doc_retriever_fn)

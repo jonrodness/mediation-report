@@ -116,5 +116,8 @@ class Settings(BaseSettings):
 
         return self
 
+    OPENAI_API_KEY: str
+    LLAMA_CLOUD_API_KEY: str
+
 
 settings = Settings()  # type: ignore
