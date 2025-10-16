@@ -1123,21 +1123,21 @@ wheels = [
 
 [[package]]
 name = "llama-cloud"
-version = "0.1.37"
+version = "0.1.43"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
     { name = "httpx" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9c/dd/c4f2516523778a0d4b284fa4b66a0136afdd59694f105102838cf793e675/llama_cloud-0.1.37.tar.gz", hash = "sha256:b6d62e7386d1aa85905b7e3f7c19a40694be54c1596668bceaa456cd84ede666", size = 108707, upload-time = "2025-08-04T22:00:37.18Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9b/33/33a8bd3a617c071caf450ca2627969f8b28272d0692f122997c10a32247e/llama_cloud-0.1.43.tar.gz", hash = "sha256:00429f05aea515449d90cde91ef3ed3687fcd93e46f6246d08cbea02f9b397a9", size = 112992, upload-time = "2025-10-02T21:55:38.355Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/ca/a7f874b041d2566f000ecc88bf1b76819a8bdbbaea85036ca6905ae3f0f7/llama_cloud-0.1.37-py3-none-any.whl", hash = "sha256:3109ec74575f53311ec4957ca8aea2d6e30556a43d24c6316ceab91c4fed6ab7", size = 314244, upload-time = "2025-08-04T22:00:35.696Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/54/559a67542396d5660a71115b29e0160e9dd784e570e1f4ef55ad22bf5b39/llama_cloud-0.1.43-py3-none-any.whl", hash = "sha256:540605d4dd13c6536a3b75cd4d04b211f29b16d17faee9381e3793a651f1dec1", size = 311460, upload-time = "2025-10-02T21:55:37.282Z" },
 ]
 
 [[package]]
 name = "llama-cloud-services"
-version = "0.6.62"
+version = "0.6.76"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -1149,9 +1149,9 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d0/1e/f7b26e0f13bbeada28690b33cadbdd9c3d547e5ad4f20171d10fb680047d/llama_cloud_services-0.6.62.tar.gz", hash = "sha256:bff0e9d88afd7f488e6a104dabd8638a0057bacf4db26f3764c7b7e89f7e077f", size = 59080, upload-time = "2025-08-21T02:51:51.396Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c0/d6/1e93f61eb846f7b843ead988fa2cf9c3f8289f4796ffa7bf7cd5ec8cf90e/llama_cloud_services-0.6.76.tar.gz", hash = "sha256:82d71525bc577a3b5bb074c80cd32440b4862d831cbbabb97e5bfd86b0c43276", size = 55786, upload-time = "2025-10-15T18:02:01.602Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/ee/02a531def0c95940a02213d13cdb01f00fca787fb60edef80e925c932912/llama_cloud_services-0.6.62-py3-none-any.whl", hash = "sha256:cd69e4f679e9035c308245bf653d25f69518c410edceb46582e20b73a68d4de7", size = 70852, upload-time = "2025-08-21T02:51:50.153Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/c6/bd3478ccfb4b9a2f8c1b415a7e328dc1564eb74cb642f352604cc8dfd6c7/llama_cloud_services-0.6.76-py3-none-any.whl", hash = "sha256:5ec387119715118ec62909987495498511e4ce7c69a0d6e2d6a4ea1878b40f18", size = 66621, upload-time = "2025-10-15T18:02:00.303Z" },
 ]
 
 [[package]]
